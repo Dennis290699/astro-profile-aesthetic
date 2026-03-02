@@ -8,15 +8,30 @@ import ProfileBlock from './ProfileBlock';
 export default function LandingPage() {
     return (
         <div className="min-h-screen bg-[#f1ebd8] text-[#1f2937] font-sans overflow-hidden flex justify-center">
-            {/* Background Gradient / Splashes could go here */}
-            <div className="absolute inset-0 pointer-events-none mix-blend-multiply opacity-30">
-                {/* Subtle radial gradients simulating the watercolor backdrop of the reference */}
-                <div className="absolute top-0 left-10 w-96 h-96 bg-orange-300/30 rounded-full blur-[100px]" />
-                <div className="absolute bottom-20 left-1/3 w-[500px] h-[500px] bg-orange-200/20 rounded-full blur-[120px]" />
-                <div className="absolute top-1/4 right-10 w-80 h-80 bg-orange-300/20 rounded-full blur-[100px]" />
+            {/* Background Gradient / Splashes simulating the reference watercolor backdrop */}
+            <div className="absolute inset-0 pointer-events-none mix-blend-multiply opacity-50 z-0">
+                <div className="absolute top-[-10%] left-[-5%] w-[800px] h-[800px] bg-[#f9dbcd] rounded-full blur-[120px]" />
+                <div className="absolute top-[30%] right-[-10%] w-[600px] h-[600px] bg-[#f1d7cd] rounded-full blur-[130px]" />
+                <div className="absolute bottom-[-10%] left-[20%] w-[900px] h-[700px] bg-[#fdf3e7] rounded-full blur-[150px]" />
             </div>
 
-            <div className="w-full max-w-[1400px] border-x border-[#1f2937]/20 flex flex-col min-h-screen relative z-10">
+            {/* Global Decorative Sparkles (Stars) matching reference */}
+            <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden">
+                <svg className="absolute top-32 right-[45%] w-10 h-10 text-[#1f2937]/30" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C12 6.62742 17.3726 12 24 12C17.3726 12 12 17.3726 12 24C12 17.3726 6.62742 12 0 12C6.62742 12 12 6.62742 12 0Z" />
+                </svg>
+                <svg className="absolute bottom-64 left-[15%] w-8 h-8 text-[#1f2937]/20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C12 6.62742 17.3726 12 24 12C17.3726 12 12 17.3726 12 24C12 17.3726 6.62742 12 0 12C6.62742 12 12 6.62742 12 0Z" />
+                </svg>
+                <svg className="absolute top-24 right-24 w-12 h-12 text-[#1f2937]/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.5">
+                    <path d="M12 0C12 6.62742 17.3726 12 24 12C17.3726 12 12 17.3726 12 24C12 17.3726 6.62742 12 0 12C6.62742 12 12 6.62742 12 0Z" />
+                </svg>
+                <svg className="absolute bottom-32 right-12 w-16 h-16 text-[#1f2937]/15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.5">
+                    <path d="M12 0C12 6.62742 17.3726 12 24 12C17.3726 12 12 17.3726 12 24C12 17.3726 6.62742 12 0 12C6.62742 12 12 6.62742 12 0Z" />
+                </svg>
+            </div>
+
+            <div className="w-full max-w-[1400px] border-x border-[#1f2937]/20 flex flex-col min-h-screen relative z-20">
                 <Navbar />
 
                 {/* Main Grid Wrapper */}
