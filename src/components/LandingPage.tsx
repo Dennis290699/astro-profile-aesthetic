@@ -7,7 +7,7 @@ import ProfileBlock from './ProfileBlock';
 
 export default function LandingPage() {
     return (
-        <div className="min-h-screen bg-[#f1ebd8] text-[#1f2937] font-sans overflow-hidden flex justify-center">
+        <div className="min-h-screen bg-[#f1ebd8] text-[#1f2937] font-sans flex justify-center overflow-x-hidden">
             {/* Background Gradient / Splashes simulating the reference watercolor backdrop */}
             <div className="absolute inset-0 pointer-events-none mix-blend-multiply opacity-50 z-0">
                 <div className="absolute top-[-10%] left-[-5%] w-[800px] h-[800px] bg-[#f9dbcd] rounded-full blur-[120px]" />
