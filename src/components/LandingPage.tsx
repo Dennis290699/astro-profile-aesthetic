@@ -9,10 +9,10 @@ export default function LandingPage() {
     return (
         <div className="min-h-screen bg-[#f1ebd8] text-[#1f2937] font-sans flex justify-center overflow-x-hidden">
             {/* Background Gradient / Splashes simulating the reference watercolor backdrop */}
-            <div className="absolute inset-0 pointer-events-none mix-blend-multiply opacity-50 z-0">
-                <div className="absolute top-[-10%] left-[-5%] w-[800px] h-[800px] bg-[#f9dbcd] rounded-full blur-[120px]" />
-                <div className="absolute top-[30%] right-[-10%] w-[600px] h-[600px] bg-[#f1d7cd] rounded-full blur-[130px]" />
-                <div className="absolute bottom-[-10%] left-[20%] w-[900px] h-[700px] bg-[#fdf3e7] rounded-full blur-[150px]" />
+            <div className="absolute inset-0 pointer-events-none mix-blend-multiply opacity-80 z-0">
+                <div className="absolute top-[-10%] left-[-15%] w-[1000px] h-[1000px] bg-[#fca5a5] rounded-full blur-[140px] opacity-60" />
+                <div className="absolute top-[20%] right-[-10%] w-[800px] h-[800px] bg-[#fed7aa] rounded-full blur-[160px] opacity-50" />
+                <div className="absolute bottom-[-15%] left-[10%] w-[1200px] h-[900px] bg-[#ffedd5] rounded-full blur-[180px] opacity-70" />
             </div>
 
             {/* Global Decorative Sparkles (Stars) matching reference */}
