@@ -29,15 +29,16 @@ export default function HeroBlock() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.2 }}
-                    className="font-serif text-[12vw] sm:text-[4.5rem] md:text-[6rem] lg:text-[5.5vw] xl:text-[6.5rem] leading-[0.95] tracking-tight uppercase pb-4"
+                    className="font-serif text-[15vw] sm:text-[5.5rem] md:text-[7rem] lg:text-[6.5vw] xl:text-[7.5rem] leading-[0.9] tracking-tighter uppercase pb-4"
                 >
                     <div className="flex flex-col relative z-20">
-                        <span className="z-10 block pr-8">Fashions Fade,</span>
-                        <div className="flex items-center space-x-3 md:space-x-4 mt-2">
+                        <span className="z-10 block">Fashions</span>
+                        <span className="z-10 block">Fade,</span>
+                        <div className="flex items-center space-x-3 md:space-x-4 mt-1 md:mt-2">
                             <span>Style is</span>
                             <Sparkle className="w-8 h-8 md:w-16 md:h-16 text-[#1f2937] fill-current" />
                         </div>
-                        <div className="flex items-center mt-2 flex-wrap sm:flex-nowrap space-x-2 md:space-x-4">
+                        <div className="flex items-center mt-1 md:mt-2 flex-wrap sm:flex-nowrap space-x-2 md:space-x-4">
                             {/* Playful squiggle line */}
                             <svg viewBox="0 0 150 30" className="w-[15vw] max-w-[120px] stroke-[#1f2937] fill-none shrink-0" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M5,15 Q20,-5 35,15 T65,15 T95,15 T125,15 T145,15" />
