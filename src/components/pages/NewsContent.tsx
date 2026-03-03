@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkle } from 'lucide-react';
+import { useAppStore } from '../../store/useAppStore';
 
 const newsItems = [
     {
@@ -9,7 +10,8 @@ const newsItems = [
         title: "NEW FACES OF PARIS FASHION WEEK",
         category: "EDITORIAL",
         image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        excerpt: "Discover the breakout stars who dominated the runways this season, redefining modern elegance."
+        excerpt: "Discover the breakout stars who dominated the runways this season, redefining modern elegance.",
+        sectionRef: 'news-1'
     },
     {
         id: 2,
@@ -17,7 +19,8 @@ const newsItems = [
         title: "THE SUSTAINABLE REVOLUTION",
         category: "INDUSTRY",
         image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        excerpt: "How our agency is pledging to a carbon-neutral footprint and promoting eco-conscious brands."
+        excerpt: "How our agency is pledging to a carbon-neutral footprint and promoting eco-conscious brands.",
+        sectionRef: 'news-2'
     },
     {
         id: 3,
@@ -25,15 +28,22 @@ const newsItems = [
         title: "KIM DAVIDSON: THE BEAUTY WITHIN",
         category: "SPOTLIGHT",
         image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        excerpt: "An exclusive interview with our rising star on balancing a finance degree with global campaigns."
+        excerpt: "An exclusive interview with our rising star on balancing a finance degree with global campaigns.",
+        sectionRef: 'news-3'
     }
 ];
 
 export default function NewsContent() {
+    const { hoveredSection, setHoveredSection } = useAppStore();
+
     return (
         <div className="flex-1 flex flex-col w-full">
             {/* Header Section */}
-            <div className="p-8 md:p-16 border-b border-[#1f2937]/20 relative">
+            <div
+                className={`p-8 md:p-16 border-b border-[#1f2937]/20 relative transition-opacity duration-500 ${hoveredSection && hoveredSection !== 'news-header' ? 'opacity-30' : 'opacity-100'}`}
+                onMouseEnter={() => setHoveredSection('news-header')}
+                onMouseLeave={() => setHoveredSection(null)}
+            >
                 <Sparkle className="absolute top-12 left-8 w-6 h-6 text-[#1f2937]/20 fill-current" />
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -53,7 +63,9 @@ export default function NewsContent() {
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: index * 0.2 }}
-                        className={`p-8 border-b md:border-b-0 border-[#1f2937]/20 flex flex-col group cursor-pointer ${index !== newsItems.length - 1 ? 'md:border-r' : ''}`}
+                        className={`p-8 border-b md:border-b-0 border-[#1f2937]/20 flex flex-col group cursor-pointer transition-opacity duration-500 ${hoveredSection && hoveredSection !== item.sectionRef ? 'opacity-30' : 'opacity-100'} ${index !== newsItems.length - 1 ? 'md:border-r' : ''}`}
+                        onMouseEnter={() => setHoveredSection(item.sectionRef)}
+                        onMouseLeave={() => setHoveredSection(null)}
                     >
                         <div className="w-full h-64 md:h-80 overflow-hidden mb-6 relative rounded-t-full rounded-b-md border border-[#1f2937]/10">
                             <div className="absolute inset-0 bg-[#f5e6d3] opacity-20 mix-blend-multiply z-10 pointer-events-none"></div>

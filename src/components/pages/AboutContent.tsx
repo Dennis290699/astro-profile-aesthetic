@@ -1,12 +1,19 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkle } from 'lucide-react';
+import { useAppStore } from '../../store/useAppStore';
 
 export default function AboutContent() {
+    const { hoveredSection, setHoveredSection } = useAppStore();
+
     return (
         <div className="flex-1 flex flex-col w-full">
             {/* Header Section */}
-            <div className="p-8 md:p-16 border-b border-[#1f2937]/20 relative flex justify-center text-center">
+            <div
+                className={`p-8 md:p-16 border-b border-[#1f2937]/20 relative flex justify-center text-center transition-opacity duration-500 ${hoveredSection && hoveredSection !== 'about-header' ? 'opacity-30' : 'opacity-100'}`}
+                onMouseEnter={() => setHoveredSection('about-header')}
+                onMouseLeave={() => setHoveredSection(null)}
+            >
                 <Sparkle className="absolute top-16 right-16 w-8 h-8 text-[#1f2937]/20 fill-current" />
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -21,7 +28,11 @@ export default function AboutContent() {
             {/* Split Content Area */}
             <div className="flex-1 flex flex-col lg:flex-row">
                 {/* Left Side: Large Portrait */}
-                <div className="w-full lg:w-1/2 border-b lg:border-b-0 lg:border-r border-[#1f2937]/20 p-8 md:p-16 flex items-center justify-center relative">
+                <div
+                    className={`w-full lg:w-1/2 border-b lg:border-b-0 lg:border-r border-[#1f2937]/20 p-8 md:p-16 flex items-center justify-center relative transition-opacity duration-500 ${hoveredSection && hoveredSection !== 'about-portrait' ? 'opacity-30' : 'opacity-100'}`}
+                    onMouseEnter={() => setHoveredSection('about-portrait')}
+                    onMouseLeave={() => setHoveredSection(null)}
+                >
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
@@ -38,7 +49,11 @@ export default function AboutContent() {
                 </div>
 
                 {/* Right Side: Philosophy & Text */}
-                <div className="w-full lg:w-1/2 p-8 md:p-16 flex flex-col justify-center">
+                <div
+                    className={`w-full lg:w-1/2 p-8 md:p-16 flex flex-col justify-center transition-opacity duration-500 ${hoveredSection && hoveredSection !== 'about-text' ? 'opacity-30' : 'opacity-100'}`}
+                    onMouseEnter={() => setHoveredSection('about-text')}
+                    onMouseLeave={() => setHoveredSection(null)}
+                >
                     <motion.div
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}

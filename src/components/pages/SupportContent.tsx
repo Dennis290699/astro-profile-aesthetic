@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkle, Plus, Minus } from 'lucide-react';
+import { useAppStore } from '../../store/useAppStore';
 
 const faqs = [
     {
@@ -23,11 +24,16 @@ const faqs = [
 
 export default function SupportContent() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
+    const { hoveredSection, setHoveredSection } = useAppStore();
 
     return (
         <div className="flex-1 flex flex-col w-full relative">
             {/* Header Section */}
-            <div className="p-8 md:p-16 border-b border-[#1f2937]/20 relative flex flex-col items-center text-center">
+            <div
+                className={`p-8 md:p-16 border-b border-[#1f2937]/20 relative flex flex-col items-center text-center transition-opacity duration-500 ${hoveredSection && hoveredSection !== 'support-header' ? 'opacity-30' : 'opacity-100'}`}
+                onMouseEnter={() => setHoveredSection('support-header')}
+                onMouseLeave={() => setHoveredSection(null)}
+            >
                 <Sparkle className="absolute top-16 left-1/4 w-6 h-6 text-[#1f2937]/20 fill-current" />
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -49,7 +55,11 @@ export default function SupportContent() {
             </div>
 
             {/* FAQ Accordion Area */}
-            <div className="flex-1 max-w-4xl mx-auto w-full p-8 md:p-16">
+            <div
+                className={`flex-1 max-w-4xl mx-auto w-full p-8 md:p-16 transition-opacity duration-500 ${hoveredSection && hoveredSection !== 'support-faq' ? 'opacity-30' : 'opacity-100'}`}
+                onMouseEnter={() => setHoveredSection('support-faq')}
+                onMouseLeave={() => setHoveredSection(null)}
+            >
                 <div className="border-t border-[#1f2937]/20">
                     {faqs.map((faq, index) => {
                         const isOpen = openIndex === index;

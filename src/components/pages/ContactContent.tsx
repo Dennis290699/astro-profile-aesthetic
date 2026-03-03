@@ -1,12 +1,19 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkle, ArrowRight } from 'lucide-react';
+import { useAppStore } from '../../store/useAppStore';
 
 export default function ContactContent() {
+    const { hoveredSection, setHoveredSection } = useAppStore();
+
     return (
         <div className="flex-1 flex flex-col w-full">
             {/* Header Section */}
-            <div className="p-8 md:p-16 border-b border-[#1f2937]/20 relative">
+            <div
+                className={`p - 8 md: p - 16 border - b border - [#1f2937] / 20 relative transition - opacity duration - 500 ${hoveredSection && hoveredSection !== 'contact-header' ? 'opacity-30' : 'opacity-100'} `}
+                onMouseEnter={() => setHoveredSection('contact-header')}
+                onMouseLeave={() => setHoveredSection(null)}
+            >
                 <Sparkle className="absolute top-12 right-1/4 w-5 h-5 text-[#1f2937]/30 fill-current" />
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -21,7 +28,11 @@ export default function ContactContent() {
             {/* Split Content Area */}
             <div className="flex-1 flex flex-col md:flex-row">
                 {/* Left Side: Contact Form */}
-                <div className="w-full md:w-[60%] border-b md:border-b-0 md:border-r border-[#1f2937]/20 p-8 md:p-16">
+                <div
+                    className={`w - full md: w - [60 %] border - b md: border - b - 0 md: border - r border - [#1f2937] / 20 p - 8 md: p - 16 transition - opacity duration - 500 ${hoveredSection && hoveredSection !== 'contact-form' ? 'opacity-30' : 'opacity-100'} `}
+                    onMouseEnter={() => setHoveredSection('contact-form')}
+                    onMouseLeave={() => setHoveredSection(null)}
+                >
                     <motion.form
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -39,7 +50,7 @@ export default function ContactContent() {
                         </div>
 
                         <div className="relative group">
-                            <select className="w-full bg-transparent border-b border-[#1f2937]/30 py-4 text-lg focus:outline-none focus:border-[#1f2937] transition-colors appearance-none cursor-pointer">
+                            <select aria-label="Subject" className="w-full bg-transparent border-b border-[#1f2937]/30 py-4 text-lg focus:outline-none focus:border-[#1f2937] transition-colors appearance-none cursor-pointer">
                                 <option className="bg-[#f1ebd8]">Booking Inquiry</option>
                                 <option className="bg-[#f1ebd8]">Press & Media</option>
                                 <option className="bg-[#f1ebd8]">General Question</option>
@@ -62,7 +73,11 @@ export default function ContactContent() {
                 </div>
 
                 {/* Right Side: Contact Details */}
-                <div className="w-full md:w-[40%] p-8 md:p-16 flex flex-col justify-between">
+                <div
+                    className={`w - full md: w - [40 %] p - 8 md: p - 16 flex flex - col justify - between transition - opacity duration - 500 ${hoveredSection && hoveredSection !== 'contact-info' ? 'opacity-30' : 'opacity-100'} `}
+                    onMouseEnter={() => setHoveredSection('contact-info')}
+                    onMouseLeave={() => setHoveredSection(null)}
+                >
                     <motion.div
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
